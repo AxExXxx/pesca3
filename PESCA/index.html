@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pesca Extremo - Zona Segura</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="gameContainer">
+    <main id="gameArea">
+      <h1>🎣 Juego de Pesca Extremo</h1>
+      <div class="topbar">
+        <div class="hud">
+          Puntos: <span id="score">0</span> |
+          Caña: <span id="rodLevel">1</span> |
+          Vidas: <span id="lives">3</span> |
+          Nivel: <span id="level">1</span>/5
+        </div>
+        <div class="audio">
+          <button id="musicBtn" class="btn small">🎵 Reproducir música</button>
+        </div>
+      </div>
+
+      <div class="canvasWrap">
+        <canvas id="gameCanvas"></canvas>
+        <div class="hint">Mantén presionado para bajar el anzuelo • Arrastra para moverte</div>
+
+        <div id="overlay" class="overlay hidden">
+          <div class="panel">
+            <h2 id="overlayTitle">Nivel 1 Completado</h2>
+            <button id="overlayBtn" class="btn">Continuar</button>
+          </div>
+        </div>
+
+        <div class="ytwrap">
+          <div id="player"></div>
+        </div>
+      </div>
+    </main>
+
+    <aside id="side">
+      <section id="shop" class="card">
+        <h2>🛒 Tienda de Cañas</h2>
+        <div id="rodsContainer"></div>
+      </section>
+
+      <section id="fishTable" class="card">
+        <h2>📜 Tabla de Peces</h2>
+        <div id="fishList"></div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- YouTube API -->
+  <script>
+    let ytAPILoaded = false;
+    function loadYT(){ if(ytAPILoaded) return; const tag=document.createElement('script'); tag.src="https://www.youtube.com/iframe_api"; document.body.appendChild(tag); ytAPILoaded=true; }
+    loadYT();
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
